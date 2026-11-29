@@ -326,11 +326,6 @@ function showAuth(mode = 'login') {
                         : `Chưa có tài khoản? <a onclick="showAuth('register')">Đăng ký</a>`
                     }
                 </p>
-
-                <p>
-                    Backend: <code>${esc(CFG.API)}</code>
-                    · <a onclick="setApi()">Đổi địa chỉ</a>
-                </p>
             </form>
         </section>
     `;
