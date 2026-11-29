@@ -116,8 +116,6 @@ async function ai() {
         b.disabled = true;
         b.textContent = 'Đang phân tích…';
 
-        // Hiện tại chưa có API AI trong Backend.
-        // Dùng localAI để giữ chức năng phân tích trên giao diện.
         let cl;
 
 try {
@@ -173,7 +171,6 @@ try {
         $('#out').innerHTML = `
             <p class="sub">
                 Đang sử dụng phân tích cục bộ theo từ khóa và tag.
-                Chưa kết nối AI Backend.
             </p>
 
             <div class="grid">
