@@ -249,8 +249,6 @@ async function detail(id) {
 
     CUR = nf(data);
 
-    const st = isStaff();
-
     const canAssign = canAssignTags();
 
 const availableTags = S.tags.filter(t =>
@@ -288,15 +286,7 @@ const availableTags = S.tags.filter(t =>
             <div class="card">
                 <label style="margin-top:0">Trạng thái</label>
 
-                ${st ? `
-                    <select onchange="patch({trang_thai:this.value})">
-                        ${Object.keys(ST).map(s => `
-                            <option value="${s}" ${s === CUR.status ? 'selected' : ''}>
-                                ${stl(s)[0]}
-                            </option>
-                        `).join('')}
-                    </select>
-                ` : chip(CUR.status)}
+                ${chip(CUR.status)}
 
                 <label>Tag</label>
 

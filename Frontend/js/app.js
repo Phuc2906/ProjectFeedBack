@@ -9,7 +9,6 @@ const V = {
     chat,
     roadmap,
     ai,
-    users,
     products,
     tags
 };
@@ -21,8 +20,7 @@ const NAV = [
     ['products', 'Sản phẩm'],
     ['tags', 'Quản lý Tag'],
     ['roadmap', 'Roadmap'],
-    ['ai', 'Insight AI'],
-    ['users', 'Người dùng']
+    ['ai', 'Insight AI']
 ];
 
 async function route() {
@@ -51,7 +49,6 @@ async function route() {
     
 $('#nav').innerHTML = NAV
     .filter(n => {
-    if (n[0] === 'users') return canAdmin();
     if (n[0] === 'tags') return canManageTags();
     if (n[0] === 'chat') return getRole() === ROLES.CS;
     return true;
@@ -670,31 +667,7 @@ async function deleteTag(tagId) {
     }
 }
 
-/* =========================================================
-   QUẢN LÝ NGƯỜI DÙNG
-   Backend hiện chưa có API /users/
-========================================================= */
 
-async function users() {
-    $('#main').innerHTML = `
-        <h1>Người dùng</h1>
-
-        <p class="sub">Phân quyền và quản lý tài khoản</p>
-
-        <div class="card">
-            <h3>Chức năng chưa được kết nối</h3>
-
-            <p class="sub">
-                Backend hiện tại chưa có API danh sách và cập nhật người dùng.
-                Chức năng này cần bổ sung endpoint quản lý tài khoản trước khi sử dụng.
-            </p>
-        </div>
-    `;
-}
-
-/* =========================================================
-   KHỞI CHẠY
-========================================================= */
 
 async function init() {
     if (!S.token) {
