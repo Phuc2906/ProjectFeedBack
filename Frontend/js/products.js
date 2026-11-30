@@ -48,6 +48,23 @@ async function loadProducts() {
             card.appendChild(title);
             card.appendChild(description);
 
+            // Nút gửi phản hồi qua Email
+            const emailButton = document.createElement('a');
+
+            emailButton.className = 'email-feedback-btn';
+            emailButton.textContent = 'Gửi phản hồi qua Email';
+
+            emailButton.href =
+            `mailto:dungchoviechoctap123@gmail.com` +
+            `?subject=${encodeURIComponent('[' + product.ten_san_pham + ']')}` +
+            `&body=${encodeURIComponent(
+            'Họ và tên:\n' +
+            'Email liên hệ:\n\n' +
+            'Sản phẩm: ' + product.ten_san_pham + '\n\n' +
+            'Mô tả vấn đề:\n'
+            )}`;
+
+            card.appendChild(emailButton);
             productList.appendChild(card);
 
             // Thêm sản phẩm vào form Chat
